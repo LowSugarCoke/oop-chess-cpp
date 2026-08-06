@@ -1,0 +1,25 @@
+# Build artifacts
+build/
+bin/
+obj/
+
+# Executables
+tests
+tests.exe
+backend_adapter
+backend_adapter.exe
+
+# VS Code / IDE settings
+.vscode/
+.idea/
+*.user
+*.suo
+*.idb
+*.pdb
+
+# CMake generated files
+CMakeUserPresets.json
+
+# Local files
+.DS_Store
+Thumbs.db

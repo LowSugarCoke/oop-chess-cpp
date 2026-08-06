@@ -1,0 +1,538 @@
+:root {
+  --bg: #12151b;
+  --surface: #1a1e26;
+  --surface-2: #212630;
+  --border: #2a2f3a;
+  --text: #e7e9ee;
+  --text-muted: #9aa3b2;
+  --accent: #7c93ff;
+  --accent-ink: #12151b;
+  --pass: #4ade80;
+  --pass-bg: rgba(74, 222, 128, 0.14);
+  --fail: #f87171;
+  --fail-bg: rgba(248, 113, 113, 0.14);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Chessboard Colors */
+  --square-light: #f0d9b5;
+  --square-dark: #b58863;
+  --square-selected: rgba(247, 247, 105, 0.5);
+  --square-valid: rgba(124, 147, 255, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px 80px;
+}
+
+.page {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.meta .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+.meta h1 {
+  font-size: 26px;
+  margin: 0;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.meta p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Error Alert Toast */
+.error-alert {
+  display: none; /* Controlled by JS */
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--fail-bg);
+  border: 1px solid var(--fail);
+  border-radius: 10px;
+  color: #fca5a5;
+  box-shadow: var(--shadow);
+}
+.error-alert-icon {
+  font-size: 20px;
+}
+.error-alert-content {
+  flex-grow: 1;
+}
+.error-alert-content strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #f87171;
+}
+.error-alert-content p {
+  margin: 0;
+  font-size: 13px;
+  font-family: Consolas, monospace;
+  white-space: pre-wrap;
+}
+.error-close-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* Chess Game Section */
+.game-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.status-message-container {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.status-turn-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.status-message {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.reset-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.reset-btn:hover {
+  background: var(--border);
+  border-color: var(--text-muted);
+}
+
+.game-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+}
+
+/* Chessboard Styling */
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.col-labels {
+  display: flex;
+  width: 100%;
+  padding-left: 24px; /* Align with row labels */
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.col-labels div {
+  width: 54px; /* same as square size */
+  text-align: center;
+  line-height: 20px;
+}
+.col-labels div:first-child {
+  width: 24px; /* corner empty space */
+}
+
+.board-grid-row {
+  display: flex;
+  align-items: center;
+}
+
+.row-labels-left, .row-labels-right {
+  display: flex;
+  flex-direction: column;
+  height: 432px; /* 8 * 54 */
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 24px;
+}
+.row-labels-left div, .row-labels-right div {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 54px);
+  grid-template-rows: repeat(8, 54px);
+  width: 432px;
+  height: 432px;
+  border: 3px solid #2a2f3a;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.square {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  user-select: none;
+  cursor: default;
+  position: relative;
+  transition: background-color 0.15s;
+}
+
+/* Alternate Colors */
+.square.light {
+  background-color: var(--square-light);
+}
+.square.dark {
+  background-color: var(--square-dark);
+}
+
+/* Hover effect for playable pieces or empty squares when moving */
+.square.playable {
+  cursor: pointer;
+}
+.square.playable:hover {
+  filter: brightness(1.08);
+}
+
+/* Selection and Move Hints */
+.square.selected::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--square-selected);
+  pointer-events: none;
+}
+
+.square.valid-target::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+/* If the valid target has an enemy piece (capture hint) */
+.square.valid-target.has-piece::after {
+  width: 46px;
+  height: 46px;
+  border: 4px solid rgba(0, 0, 0, 0.15);
+  background-color: transparent;
+  border-radius: 50%;
+}
+
+/* Piece Styles */
+.piece {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  transition: transform 0.1s ease-out;
+}
+.square.selected .piece {
+  transform: scale(1.1);
+}
+
+.piece.white {
+  color: #ffffff;
+  text-shadow: 
+    0px 0px 1px #000, 
+    0px 0px 2px #000, 
+    0px 0px 3px #000;
+}
+
+.piece.black {
+  color: #1a1a1a;
+  text-shadow: 
+    0px 0px 1px #fff, 
+    0px 0px 2px #fff,
+    0px 0px 3px #fff;
+}
+
+/* Shared Test Results Panel */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.panel-head h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+.panel-head .summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+.chip.pass {
+  background: var(--pass-bg);
+  color: var(--pass);
+}
+.chip.fail {
+  background: var(--fail-bg);
+  color: var(--fail);
+}
+
+.run-btn, .rebuild-btn {
+  background: var(--accent);
+  border: none;
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  transition: opacity 0.15s, background 0.15s;
+}
+.run-btn:hover, .rebuild-btn:hover {
+  background: #a3b3ff;
+}
+.run-btn:disabled, .rebuild-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rebuild-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.rebuild-btn:hover {
+  background: var(--border);
+}
+
+/* Spinner */
+.spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+.loading .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-hint {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  text-align: center;
+  padding: 24px 0;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+/* Test case row */
+.row {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.row-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  position: relative;
+  user-select: none;
+}
+.row.fail .row-head {
+  cursor: pointer;
+}
+.row-head .stripe {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+}
+.row.pass .stripe { background: var(--pass); }
+.row.fail .stripe { background: var(--fail); }
+
+.row-head .status-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.row.pass .status-icon { color: var(--pass); }
+.row.fail .status-icon { color: var(--fail); }
+
+.row-head .test-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: Consolas, monospace;
+  flex-grow: 1;
+}
+
+.row-head .disclosure {
+  display: none;
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+.row.fail .row-head .disclosure {
+  display: block;
+}
+.row.fail.open .row-head .disclosure {
+  transform: rotate(90deg);
+}
+
+.row-detail {
+  display: none;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+}
+.row.fail.open .row-detail {
+  display: block;
+}
+
+.row-detail .message {
+  margin: 0 0 12px;
+  font-family: Consolas, monospace;
+  color: #fca5a5;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.row-detail .diff {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.row-detail .diff > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row-detail .diff .label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  width: 50px;
+}
+.row-detail .diff .val {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+.row-detail .diff .val.expected { color: var(--pass); }
+.row-detail .diff .val.actual { color: var(--fail); }
+
+.footnote {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+.footnote code {
+  background: var(--surface-2);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+}

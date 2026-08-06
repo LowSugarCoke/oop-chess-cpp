@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>西洋棋 OOP 練習套件 — Chess</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Header Meta -->
+    <div class="meta">
+      <span class="eyebrow">OOP Practice · C++</span>
+      <h1>西洋棋 練習與實戰</h1>
+      <p>這是一個專為學習物件導向程式設計（OOP）中的**繼承、多型、與封裝**設計的西洋棋遊戲。左側（或上方）是可玩的瀏覽器棋盤畫面，底端是內嵌的測試面板。依序實作 <code>Piece.cpp</code> 中被引導的步驟，並隨時點擊「執行測試」確認邏輯是否正確！</p>
+    </div>
+
+    <!-- Error Alert Toast (Hidden by default) -->
+    <div id="errorAlert" class="error-alert">
+      <div class="error-alert-icon">⚠️</div>
+      <div class="error-alert-content">
+        <strong id="errorTitle">C++ 邏輯錯誤 / 異常拋出</strong>
+        <p id="errorMessage">未定義的例外訊息</p>
+      </div>
+      <button id="errorCloseBtn" class="error-close-btn">&times;</button>
+    </div>
+
+    <!-- Main Board Game View -->
+    <div class="game-container">
+      <div class="game-header">
+        <div class="status-message-container">
+          <span class="status-turn-label">當䡈回合：</span>
+          <span class="status-message" id="gameStatusMessage">遊戲準備中...</span>
+        </div>
+        <button class="reset-btn" id="resetBtn">🔄 重新開始</button>
+      </div>
+
+      <div class="game-panel">
+        <div class="board-container">
+          <!-- Col labels top -->
+          <div class="col-labels">
+            <div></div>
+            <div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div><div>G</div><div>H</div>
+          </div>
+          
+          <div class="board-grid-row">
+            <!-- Row labels left -->
+            <div class="row-labels-left">
+              <div>8</div><div>7</div><div>6</div><div>5</div><div>4</div><div>3</div><div>2</div><div>1</div>
+            </div>
+            
+            <div class="chess-board" id="chessBoard"></div>
+            
+            <!-- Row labels right -->
+            <div class="row-labels-right">
+              <div>8</div><div>7</div><div>6</div><div>5</div><div>4</div><div>3</div><div>2</div><div>1</div>
+            </div>
+          </div>
+
+          <!-- Col labels bottom -->
+          <div class="col-labels">
+            <div></div>
+            <div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div><div>G</div><div>H</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Test Panel -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>單元測試結果</h2>
+        <div class="summary">
+          <span class="chip pass" id="passChip">0 通過</span>
+          <span class="chip fail" id="failChip">0 失敗</span>
+          <button class="rebuild-btn" id="rebuildBtn">
+            <span class="spinner"></span>
+            <span class="rebuild-label">重新編譯 C++</span>
+          </button>
+          <button class="run-btn" id="runBtn">
+            <span class="spinner"></span>
+            <span class="run-label">執行測試</span>
+          </button>
+        </div>
+      </div>
+      <div class="list" id="list">
+        <div class="empty-hint">尚未執行過測試，點選「執行測試」按鈕以開始。</div>
+      </div>
+    </div>
+
+    <p class="footnote">提示：你可以直接點選上方 **「重新編譯 C++」** 按鈕，網頁會自動調用後端 <code>make</code> 重新編譯你的 C++ 代碼，並在編譯成功後**自動重啟伺服器與重新整理網頁**！你也可以在終端機手動 <code>Ctrl+C</code> 終止、<code>make && ./backend_adapter</code> 重啟並手動重新整理分頁。</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
