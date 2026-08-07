@@ -1,4 +1,10 @@
 #include "Board.h"
+#include "Pawn.h"
+#include "Rook.h"
+#include "Knight.h"
+#include "Bishop.h"
+#include "Queen.h"
+#include "King.h"
 #include <stdexcept>
 
 Board::Board() : grid(8, std::vector<std::shared_ptr<Piece>>(8, nullptr)), turn(Color::White), isGameOver(false), winner(Color::White), hasWinner(false) {

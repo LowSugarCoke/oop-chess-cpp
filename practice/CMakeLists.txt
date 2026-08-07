@@ -22,6 +22,12 @@ include_directories(include)
 # Test executable (synchronously executed by backend_adapter)
 add_executable(tests
     src/Piece.cpp
+    src/Pawn.cpp
+    src/Rook.cpp
+    src/Knight.cpp
+    src/Bishop.cpp
+    src/Queen.cpp
+    src/King.cpp
     src/Board.cpp
     src/tests.cpp
 )
@@ -30,6 +36,12 @@ target_link_libraries(tests PRIVATE nlohmann_json::nlohmann_json)
 # Web server backend adapter executable
 add_executable(backend_adapter
     src/Piece.cpp
+    src/Pawn.cpp
+    src/Rook.cpp
+    src/Knight.cpp
+    src/Bishop.cpp
+    src/Queen.cpp
+    src/King.cpp
     src/Board.cpp
     src/adapter.cpp
 )
